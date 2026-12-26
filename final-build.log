@@ -1,0 +1,19 @@
+
+> tesselware-site@0.1.0 build
+> npm run generate:pages && vite build
+
+
+> tesselware-site@0.1.0 generate:pages
+> node scripts/generate-pages.mjs
+
+Generated 20 Tesselware product pages.
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 15 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.61 kB │ gzip:  0.36 kB
+dist/assets/index-DnmT6p8q.css   17.82 kB │ gzip:  4.75 kB
+dist/assets/index-D-ZNCrE7.js   235.45 kB │ gzip: 73.95 kB
+
+✓ built in 86ms
