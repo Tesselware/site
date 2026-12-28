@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import './styles.css';
 
 const brandMarkUrl = 'https://raw.githubusercontent.com/Tesselware/.github/main/assets/tesselware-mark.svg';
+const siteBase = import.meta.env.BASE_URL;
 
 const products = [
   ['Startup Ledger', 'startup-ledger', 'See what starts with Windows and why it matters.', 'System', '⏱', '#6f8cff'],
@@ -138,7 +139,7 @@ function App() {
 
       <footer className="footer section-wrap"><a className="brand" href="#top"><img className="brand-mark-image" src={brandMarkUrl} alt="Tesselware" /><span>Tesselware</span></a><p>{t.footerText}</p><span>{t.footerStatus}</span></footer>
 
-      {selected && <div className="modal-backdrop" role="presentation" onClick={() => setSelected(null)}><div className="product-modal" role="dialog" aria-modal="true" aria-label={selected.name} onClick={(e) => e.stopPropagation()}><button className="modal-close" onClick={() => setSelected(null)} aria-label={t.modalClose}>×</button><div className="modal-icon" style={{ '--accent': selected.accent }}>{selected.glyph}</div><span className="modal-kicker">{selected.category} · {t.modalStatus}</span><h2>{selected.name}</h2><p>{selected.description}</p><div className="modal-rule" /><h3>{t.modalAbout}</h3><p className="modal-detail">Tesselware builds this tool as a local-first Windows utility with Fluent surfaces, clear states and reversible actions. The MVP is ready for review in the open repository.</p><div className="modal-actions"><a className="primary-button" href={`/apps/${selected.slug}/`}>{language === 'en' ? 'Open product page' : 'Открыть страницу'}<span>↗</span></a><a className="secondary-button" href={`https://github.com/tesselware/${selected.slug}`} target="_blank" rel="noreferrer">{t.modalSource}<span>↗</span></a></div></div></div>}
+      {selected && <div className="modal-backdrop" role="presentation" onClick={() => setSelected(null)}><div className="product-modal" role="dialog" aria-modal="true" aria-label={selected.name} onClick={(e) => e.stopPropagation()}><button className="modal-close" onClick={() => setSelected(null)} aria-label={t.modalClose}>×</button><div className="modal-icon" style={{ '--accent': selected.accent }}>{selected.glyph}</div><span className="modal-kicker">{selected.category} · {t.modalStatus}</span><h2>{selected.name}</h2><p>{selected.description}</p><div className="modal-rule" /><h3>{t.modalAbout}</h3><p className="modal-detail">Tesselware builds this tool as a local-first Windows utility with Fluent surfaces, clear states and reversible actions. The MVP is ready for review in the open repository.</p><div className="modal-actions"><a className="primary-button" href={`${siteBase}apps/${selected.slug}/`}>{language === 'en' ? 'Open product page' : 'Открыть страницу'}<span>↗</span></a><a className="secondary-button" href={`https://github.com/tesselware/${selected.slug}`} target="_blank" rel="noreferrer">{t.modalSource}<span>↗</span></a></div></div></div>}
     </div>
   );
 }
