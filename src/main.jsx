@@ -2,6 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 
+const brandMarkUrl = 'https://raw.githubusercontent.com/Tesselware/.github/main/assets/tesselware-mark.svg';
+
 const products = [
   ['Startup Ledger', 'startup-ledger', 'See what starts with Windows and why it matters.', 'System', '⏱', '#6f8cff'],
   ['Explorer Pulse', 'explorer-pulse', 'Find the shell extensions that slow Explorer down.', 'System', '◌', '#a88bff'],
@@ -87,7 +89,7 @@ function App() {
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
       <header className="topbar">
-        <a className="brand" href="#top" aria-label="Tesselware home"><span className="brand-mark"><i /><i /><i /><i /></span><span>Tesselware</span></a>
+        <a className="brand" href="#top" aria-label="Tesselware home"><img className="brand-mark-image" src={brandMarkUrl} alt="Tesselware" /><span>Tesselware</span></a>
         <nav className="nav-links" aria-label="Main navigation">
           <a href="#products">{t.navProducts}</a><a href="#principles">{t.navPrinciples}</a><a href="#open-source">{t.navOpen}</a>
         </nav>
@@ -109,7 +111,7 @@ function App() {
           </div>
           <div className="hero-art" aria-label="Tesselware app system preview">
             <div className="system-window">
-              <div className="window-bar"><span className="window-title"><span className="mini-mark" />Tesselware Control</span><span className="window-dots"><i /><i /><i /></span></div>
+              <div className="window-bar"><span className="window-title"><img className="mini-mark" src={brandMarkUrl} alt="" />Tesselware Control</span><span className="window-dots"><i /><i /><i /></span></div>
               <div className="window-body">
                 <aside className="window-sidebar"><span className="sidebar-active">◫</span><span>◉</span><span>◌</span><span>⌘</span><span>⚙</span></aside>
                 <div className="window-main"><div className="window-heading"><span><small>OVERVIEW</small><strong>System calm</strong></span><em>Live</em></div><div className="signal-row"><div><small>Startup impact</small><strong>Low</strong><span className="signal-line"><i /></span></div><div><small>Focus mode</small><strong>Ready</strong><span className="signal-line cyan"><i /></span></div></div><div className="app-stack"><div className="stack-head"><span>App suite</span><span>20 tools</span></div>{products.slice(0, 4).map((p) => <button key={p.slug} className="stack-item" onClick={() => setSelected(p)}><span className="stack-icon" style={{ '--accent': p.accent }}>{p.glyph}</span><span>{p.name}</span><small>{p.category}</small></button>)}</div></div>
@@ -134,7 +136,7 @@ function App() {
         <section className="open-section section-wrap" id="open-source"><div className="open-card"><div><p className="eyebrow">Tesselware Labs</p><h2>{t.openTitle}</h2><p>{t.openText}</p><a className="primary-button" href="https://github.com/tesselware" target="_blank" rel="noreferrer">{t.openButton}<span>↗</span></a></div><div className="repo-preview"><div className="repo-top"><span className="repo-mark">T</span><span>tesselware</span><em>public</em></div><div className="repo-line wide" /><div className="repo-line" /><div className="repo-line short" /><div className="repo-tags"><span>C#</span><span>Windows</span><span>Open source</span></div></div></div></section>
       </main>
 
-      <footer className="footer section-wrap"><a className="brand" href="#top"><span className="brand-mark"><i /><i /><i /><i /></span><span>Tesselware</span></a><p>{t.footerText}</p><span>{t.footerStatus}</span></footer>
+      <footer className="footer section-wrap"><a className="brand" href="#top"><img className="brand-mark-image" src={brandMarkUrl} alt="Tesselware" /><span>Tesselware</span></a><p>{t.footerText}</p><span>{t.footerStatus}</span></footer>
 
       {selected && <div className="modal-backdrop" role="presentation" onClick={() => setSelected(null)}><div className="product-modal" role="dialog" aria-modal="true" aria-label={selected.name} onClick={(e) => e.stopPropagation()}><button className="modal-close" onClick={() => setSelected(null)} aria-label={t.modalClose}>×</button><div className="modal-icon" style={{ '--accent': selected.accent }}>{selected.glyph}</div><span className="modal-kicker">{selected.category} · {t.modalStatus}</span><h2>{selected.name}</h2><p>{selected.description}</p><div className="modal-rule" /><h3>{t.modalAbout}</h3><p className="modal-detail">Tesselware builds this tool as a local-first Windows utility with Fluent surfaces, clear states and reversible actions. The MVP is ready for review in the open repository.</p><div className="modal-actions"><a className="primary-button" href={`/apps/${selected.slug}/`}>{language === 'en' ? 'Open product page' : 'Открыть страницу'}<span>↗</span></a><a className="secondary-button" href={`https://github.com/tesselware/${selected.slug}`} target="_blank" rel="noreferrer">{t.modalSource}<span>↗</span></a></div></div></div>}
     </div>

@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Tesselware/.github/main/assets/tesselware-mark.svg" width="72" alt="Tesselware" />
+</p>
 # Tesselware site
 
 Premium Fluent-inspired site for Tesselware Labs and its 20 open-source Windows utilities.
